@@ -27,7 +27,7 @@ import os
 import logging
 import unittest
 from decimal import Decimal
-from service.models import Product, Category, db
+from service.models import Product, Category, db, DataValidationError
 from service import app
 from tests.factories import ProductFactory
 
@@ -192,3 +192,38 @@ class TestProductModel(unittest.TestCase):
         self.assertEqual(found.count(), count)
         for product in found:
             self.assertEqual(product.category, category)
+
+    def test_find_by_price(self):
+        """It should Find products by price"""
+        products = ProductFactory.create_batch(10)
+        for product in products:
+            product.create()
+        price = products[0].price
+        count = len([product for product in products if product.price == price])
+        found = Product.find_by_price(price)
+        self.assertEqual(found.count(), count)
+        for product in found:
+            self.assertEqual(product.price, price)
+        # it should also accept the price as a string
+        found = Product.find_by_price(str(price))
+        self.assertEqual(found.count(), count)
+
+    def test_update_with_no_id(self):
+        """It should not Update a product with no id"""
+        product = ProductFactory()
+        product.id = None
+        self.assertRaises(DataValidationError, product.update)
+
+    def test_deserialize_bad_data(self):
+        """It should not Deserialize bad data"""
+        product = Product()
+        # invalid type for available
+        data = ProductFactory().serialize()
+        data["available"] = "yes"
+        self.assertRaises(DataValidationError, product.deserialize, data)
+        # invalid category
+        data = ProductFactory().serialize()
+        data["category"] = "NOT_A_CATEGORY"
+        self.assertRaises(DataValidationError, product.deserialize, data)
+        # data is not a dictionary
+        self.assertRaises(DataValidationError, product.deserialize, "not a dictionary")
