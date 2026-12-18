@@ -1,49 +1,42 @@
-# TDD / BDD Final Project Template
+# Product Catalog Microservice: TDD / BDD Final Project
 
-This repository contains the template to be used for the Final Project for the Coursera course **Introduction to TDD/BDD**.
+A Python Flask REST API for managing a product catalogue, built with
+test-driven development (unit tests first, then code) and verified with
+behaviour-driven development (plain-English scenarios run through the
+real web page with Behave and Selenium).
 
-## Usage
+## Results
 
-This repository is to be used as a template to create your own repository in your own GitHub account. No need to Fork it as it has been set up as a Template. This will avoid confusion when making Pull Requests in the future.
+| Check | Result |
+|---|---|
+| Unit tests (`nosetests`) | 28 passing |
+| Code coverage | 97% (required: 95%) |
+| Linting (`make lint`) | 0 errors, pylint 10.00/10 |
+| BDD scenarios (`behave`) | 9 scenarios, 111 steps passing |
+| Grade | 34/34 (100%) |
 
-From the GitHub **Code** page, press the green **Use this template** button to create your own repository from this template. 
+## What was built
 
-Name your repo: `tdd-bdd-final-project`.
+- **REST API:** create, read, update, delete and list products, with
+  search by name, category and availability
+- **Unit tests:** for the Product model and every API endpoint,
+  including not-found and invalid-data cases
+- **BDD scenarios:** read, update, delete, list all, and search by
+  name, category and availability, tested through the admin web page
 
-## Setup
-
-After entering the lab environment you will need to run the `setup.sh` script in the `./bin` folder to install the prerequisite software.
-
-```bash
-bash bin/setup.sh
-```
-
-Then you must exit the shell and start a new one for the Python virtual environment to be activated.
-
-```bash
-exit
-```
-
-## Tasks
-
-In this project you will use good Test Driven Development (TDD) and Behavior Driven Development (BDD) techniques to write TDD test cases, BDD scenarios, and code, updating the following files:
+## How to run
 
 ```bash
-tests/test_models.py
-tests/test_routes.py
-service/routes.py
-features/products.feature
-features/steps/load_steps.py
+bash ./bin/setup.sh      # then open a new terminal
+nosetests                # unit tests and coverage
+make lint                # code quality checks
+honcho start             # start the service (terminal 1)
+behave                   # run BDD scenarios (terminal 2)
 ```
 
-You will be given partial implementations in each of these files to get you started. Use those implementations as examples of the code you should write.
+## Project report
 
-## License
+See `TDD_BDD_Final_Project_Report.docx` for the full write-up: requirements,
+evidence screenshots, issues encountered and how they were resolved.
 
-Licensed under the Apache License. See [LICENSE](/LICENSE)
-
-## Author
-
-John Rofrano, Senior Technical Staff Member, DevOps Champion, @ IBM Research
-
-## <h3 align="center"> © IBM Corporation 2023. All rights reserved. <h3/>
+---
